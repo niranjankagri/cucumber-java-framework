@@ -23,7 +23,7 @@
 		<!-- Compile for Java 17 (any newer JDK can build it) -->
 		<maven.compiler.release>17</maven.compiler.release>
 		<!-- Versions shared by several artifacts -->
-		<cucumber.version>8.0.4</cucumber.version>
+		<cucumber.version>8.1.0</cucumber.version>
 		<junit.version>6.1.3</junit.version>
 	</properties>
 
@@ -45,7 +45,7 @@
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-java</artifactId>
-			<version>4.52.0</version>
+			<version>4.54.0</version>
 		</dependency>
 		<!-- Gherkin step definitions, hooks and the plugin API used by HtmlReportPlugin -->
 		<dependency>
@@ -83,7 +83,7 @@
 		<dependency>
 			<groupId>tools.jackson.core</groupId>
 			<artifactId>jackson-databind</artifactId>
-			<version>3.2.4</version>
+			<version>3.3.0</version>
 			<scope>test</scope>
 		</dependency>
 		<!-- Silences the "no SLF4J provider" warning of libraries that log through SLF4J -->
