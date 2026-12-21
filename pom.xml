@@ -72,6 +72,17 @@
 			<artifactId>junit-jupiter-api</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!-- Runs the plain unit tests (*Test classes), e.g. ConfigTest, next to the scenarios -->
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-engine</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-params</artifactId>
+			<scope>test</scope>
+		</dependency>
 		<!-- Injects the shared TestContext into hooks and step classes -->
 		<dependency>
 			<groupId>io.cucumber</groupId>
@@ -107,7 +118,7 @@
 					<showWarnings>true</showWarnings>
 				</configuration>
 			</plugin>
-			<!-- Runs the Cucumber suite (classes ending in Runner) on `mvn test` -->
+			<!-- Runs the Cucumber suite (classes ending in Runner) and the unit tests (classes ending in Test) on `mvn test` -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
@@ -115,6 +126,7 @@
 				<configuration>
 					<includes>
 						<include>**/runners/*Runner.java</include>
+						<include>**/*Test.java</include>
 					</includes>
 					<properties>
 						<!-- Name each test "Feature - Scenario" in the Surefire reports -->

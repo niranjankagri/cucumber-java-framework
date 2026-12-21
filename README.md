@@ -40,6 +40,8 @@ cucumber-java-framework
     │   └── report
     │       └── HtmlReportPlugin      Generates the custom HTML test report
     ├── test/java/com/automation/ui
+    │   ├── config
+    │   │   └── ConfigTest            Unit tests of the setting checks (no browser)
     │   ├── context
     │   │   └── TestContext           Per-scenario state: config and page objects
     │   ├── hooks
@@ -108,6 +110,8 @@ From the project root:
 mvn clean test
 ```
 
+`mvn test` also runs `ConfigTest`, a few unit tests that need no browser. Run only them with `mvn test -Dtest=ConfigTest`.
+
 Common options (any value in `config.properties` can be overridden with `-D`):
 
 ```bash
@@ -157,6 +161,8 @@ CI also runs every Tuesday at 23:15 UTC without a code change, so a broken depen
 | Base URL, browser, headless, wait timeout, credentials | `src/test/resources/config.properties`, or `-D<key>=...` |
 | Which features, glue and report plugins run | `@SelectClasspathResource` and `@ConfigurationParameter` in `TestRunner` |
 | Locators | the page object classes under `pages` |
+
+Settings are checked before the browser starts: `headless` must be `true` or `false` and `timeoutSeconds` a whole number above 0. A typo such as `-Dheadless=yes` stops the run with `Setting 'headless' must be true or false, but is 'yes'` instead of quietly opening a browser window.
 
 ## Adding a new test
 

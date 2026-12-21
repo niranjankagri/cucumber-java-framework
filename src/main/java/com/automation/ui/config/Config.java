@@ -71,12 +71,58 @@ public final class Config {
 
 	/** Run the browser without a window (needed on CI). */
 	public boolean headless() {
-		return Boolean.parseBoolean(value("headless"));
+		return parseFlag("headless", value("headless"));
 	}
 
 	/** Maximum time an explicit wait polls for an element or condition. */
 	public Duration timeout() {
-		return Duration.ofSeconds(Long.parseLong(value("timeoutSeconds")));
+		return parseSeconds("timeoutSeconds", value("timeoutSeconds"));
+	}
+
+	/**
+	 * Reads a true/false setting strictly. {@link Boolean#parseBoolean} would turn a
+	 * typo such as {@code -Dheadless=yes} into {@code false} without a word, and the
+	 * run would open a browser window (or fail on a CI machine without a display).
+	 *
+	 * @param key       the property name, for the error message.
+	 * @param value     the trimmed value.
+	 * @return boolean  the flag.
+	 * @throws IllegalStateException if the value is not "true" or "false" (any case).
+	 */
+	static boolean parseFlag(String key, String value) {
+		if ("true".equalsIgnoreCase(value)) {
+			return true;
+		}
+		if ("false".equalsIgnoreCase(value)) {
+			return false;
+		}
+		throw new IllegalStateException(
+				"Setting '" + key + "' must be true or false, but is '" + value + "'");
+	}
+
+	/**
+	 * Reads a number of seconds that must be a positive whole number. A zero or
+	 * negative wait would make every explicit wait fail at once, with an error that
+	 * points at the page instead of the setting.
+	 *
+	 * @param key        the property name, for the error message.
+	 * @param value      the trimmed value.
+	 * @return Duration  the wait time.
+	 * @throws IllegalStateException if the value is not a whole number above zero.
+	 */
+	static Duration parseSeconds(String key, String value) {
+		long seconds;
+		try {
+			seconds = Long.parseLong(value);
+		} catch (NumberFormatException e) {
+			throw new IllegalStateException(
+					"Setting '" + key + "' must be a whole number of seconds, but is '" + value + "'", e);
+		}
+		if (seconds <= 0) {
+			throw new IllegalStateException(
+					"Setting '" + key + "' must be above 0 seconds, but is " + seconds);
+		}
+		return Duration.ofSeconds(seconds);
 	}
 
 	/** Login name of the admin account. */
